@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lakeside">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3270"/><stop offset="1" stop-color="#12152b"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8c2ff"/><stop offset="1" stop-color="#8b9bff"/></linearGradient>
+    <clipPath id="tile"><rect width="64" height="64" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <circle cx="44" cy="19" r="8.5" fill="url(#sun)"/>
+    <path d="M0 33c8-5 14 5 22 0s14-5 21 0 14 5 21 0V64H0Z" fill="#e6b94c"/>
+    <path d="M0 41c8-5 14 5 22 0s14-5 21 0 14 5 21 0V64H0Z" fill="#aab3c2"/>
+    <path d="M0 49c8-5 14 5 22 0s14-5 21 0 14 5 21 0V64H0Z" fill="#c98a4b"/>
+  </g>
+</svg>

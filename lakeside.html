@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Lakeside — BI Insights Inc</title>
+  <meta name="description" content="Lakeside is a free desktop app to query local files with SQL, ask questions with an AI assistant, model Bronze, Silver and Gold layers and build dashboards. Windows, macOS and Linux.">
+  <link rel="icon" href="images/lakeside.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg:#0d1117; --card-bg:#1c2333; --card-border:#2d3748; --accent:#4f6ef7;
+      --text:#e2e8f0; --text-muted:#8892a4; --radius:12px;
+      --shadow:0 4px 24px rgba(0,0,0,.4); --shadow-hover:0 12px 40px rgba(0,0,0,.6);
+      --font:'Segoe UI',system-ui,-apple-system,sans-serif; --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border)}
+    .nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{font-size:1.1rem;font-weight:700;letter-spacing:.02em}
+    .nav-brand span{color:var(--accent)}
+    .nav-back{color:var(--text-muted);font-size:.875rem;font-weight:500;transition:color .2s}
+    .nav-back:hover{color:var(--text)}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+    .hero{padding:64px 0 36px}
+    .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;color:var(--accent);font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+    .eyebrow img{width:26px;height:26px}
+    .hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;margin:10px 0 12px;line-height:1.15}
+    .hero h1 span{color:var(--accent)}
+    .hero p{color:var(--text-muted);max-width:680px;font-size:1.05rem}
+
+    .dl{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .os{padding:28px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--card-border);position:relative;min-height:290px}
+    .os:last-child{border-right:0}
+    .os.mine{background:#1b2547}
+    .badge{position:absolute;top:0;right:0;background:var(--accent);color:#fff;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.06em;padding:8px 12px;border-bottom-left-radius:8px;display:none}
+    .os.mine .badge{display:block}
+    .os-icon{width:34px;height:34px;margin-bottom:10px;font-size:30px;line-height:34px}
+    .os h3{font-size:1.15rem}
+    .os .sub{font-family:var(--mono);font-size:.74rem;color:var(--text-muted)}
+    .os .grow{flex:1}
+    .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:8px;font-weight:700;font-size:.95rem;background:var(--accent);color:#fff;border:1px solid var(--accent);transition:opacity .15s,transform .15s;margin-top:8px}
+    .btn:hover{opacity:.88;transform:translateY(-1px)}
+    .btn.alt{background:transparent;color:var(--text);border-color:var(--card-border)}
+    .btn.alt:hover{border-color:var(--accent)}
+    .meta{font-family:var(--mono);font-size:.72rem;color:var(--text-muted);text-align:center;margin-top:10px}
+    .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;color:var(--text-muted);font-size:.85rem;margin:22px 0 6px}
+    .facts li{list-style:none}
+    .facts li+li::before{content:"·";margin-right:26px}
+    .allrel{text-align:center;color:var(--text-muted);font-size:.95rem;margin:10px 0 0}
+    .allrel a{color:var(--accent);font-weight:600}
+
+    .section{padding:56px 0 0}
+    .section h2{font-size:1.3rem;font-weight:700;border-left:3px solid var(--accent);padding-left:14px;margin-bottom:6px}
+    .section>p.lead{color:var(--text-muted);font-size:.9rem;padding-left:17px;margin-bottom:22px}
+    .video{background:#000;border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+    .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+    .card h3{font-size:1rem;margin-bottom:6px}
+    .card p{color:var(--text-muted);font-size:.86rem}
+
+    table.first{width:100%;border-collapse:collapse;background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;font-size:.88rem}
+    table.first th,table.first td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--card-border);vertical-align:top}
+    table.first tr:last-child td{border-bottom:0}
+    table.first th{color:var(--text-muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;background:#161d2c}
+    code{font-family:var(--mono);font-size:.82em;background:#0a0f1a;border:1px solid var(--card-border);border-radius:5px;padding:1px 6px}
+    .note{color:var(--text-muted);font-size:.85rem;margin-top:12px}
+
+    .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+    .links a{padding:9px 18px;border-radius:8px;border:1px solid var(--card-border);background:var(--card-bg);font-size:.88rem;font-weight:600}
+    .links a:hover{border-color:var(--accent)}
+    .footer{text-align:center;padding:36px 24px;margin-top:64px;border-top:1px solid var(--card-border);color:var(--text-muted);font-size:.82rem}
+    .footer a{color:var(--accent)}
+
+    @media (max-width:860px){.dl{grid-template-columns:1fr}.os{border-right:0;border-bottom:1px solid var(--card-border);min-height:0}.os:last-child{border-bottom:0}.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}.facts li+li::before{display:none}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">BI <span>Insights</span> Inc</a>
+      <a href="index.html" class="nav-back">← All topics</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow"><img src="images/lakeside.svg" alt="">Desktop app</div>
+      <h1>Download <span>Lakeside</span> for your desktop</h1>
+      <p>Query your local files with SQL, ask questions with an AI assistant, model Bronze, Silver and Gold layers and build dashboards. Everything runs on your computer.</p>
+    </header>
+
+    <section class="dl" id="downloads" aria-label="Downloads">
+      <div class="os" id="os-win">
+        <span class="badge">YOUR SYSTEM</span>
+        <div class="os-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="#e2e8f0"><path d="M3 4.5 10.5 3.5v7.2H3zM11.6 3.4 21 2v8.7h-9.4zM3 11.8h7.5V19L3 18zM11.6 11.8H21V22l-9.4-1.3z"/></svg></div>
+        <h3>Windows</h3>
+        <div class="sub">64-bit · Windows 10 &amp; 11</div>
+        <div class="grow"></div>
+        <a class="btn" id="win-btn" href="https://github.com/hnawaz007/Lakeside/releases/latest">⬇ Download .exe</a>
+        <div class="meta" id="win-meta">v1.0.0</div>
+      </div>
+      <div class="os" id="os-mac">
+        <span class="badge">YOUR SYSTEM</span>
+        <div class="os-icon">🍎</div>
+        <h3>macOS</h3>
+        <div class="sub">Apple Silicon &amp; Intel</div>
+        <div class="grow"></div>
+        <a class="btn" id="mac-arm-btn" href="https://github.com/hnawaz007/Lakeside/releases/latest">⬇ Apple Silicon</a>
+        <a class="btn alt" id="mac-x64-btn" href="https://github.com/hnawaz007/Lakeside/releases/latest">⬇ Intel</a>
+        <div class="meta" id="mac-meta">.dmg · v1.0.0</div>
+      </div>
+      <div class="os" id="os-linux">
+        <span class="badge">YOUR SYSTEM</span>
+        <div class="os-icon">🐧</div>
+        <h3>Linux</h3>
+        <div class="sub">AppImage · x86-64</div>
+        <div class="grow"></div>
+        <a class="btn" id="linux-btn" href="https://github.com/hnawaz007/Lakeside/releases/latest">⬇ Download AppImage</a>
+        <div class="meta" id="linux-meta">v1.0.0</div>
+      </div>
+    </section>
+
+    <ul class="facts">
+      <li id="latest">Latest release · v1.0.0</li>
+      <li>Free and open source</li>
+      <li>Your data stays on your computer</li>
+    </ul>
+    <p class="allrel">Looking for another version or checksums? <a href="https://github.com/hnawaz007/Lakeside/releases" target="_blank" rel="noopener">Browse all releases on GitHub →</a></p>
+
+    <section class="section" id="demo">
+      <h2>See it in action</h2>
+      <p class="lead">Ask a question about your files, get the SQL and the answer, chart it and pin it to a dashboard.</p>
+      <div class="video">
+        <video controls preload="metadata" poster="images/lakeside-poster.jpg" src="videos/lakeside-demo.mp4"></video>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What you can do</h2>
+      <p class="lead">One app for the whole path from a file to a finished dashboard.</p>
+      <div class="grid">
+        <div class="card"><h3>Query files with SQL</h3><p>CSV, Parquet, JSON and Excel files are queried where they are. DuckDB or Polars under the hood, with autocomplete and formatting.</p></div>
+        <div class="card"><h3>Ask in plain English</h3><p>The assistant writes read-only SQL, shows each query, and every number in the answer is checked against the results.</p></div>
+        <div class="card"><h3>Dashboards</h3><p>Say “build me a dashboard” and get KPIs, charts and key insights. Keep several, refresh them, export to HTML.</p></div>
+        <div class="card"><h3>Bronze, Silver, Gold</h3><p>Save a query as a model, build it to Parquet and run everything in dependency order, with tests.</p></div>
+        <div class="card"><h3>Lineage and ERD</h3><p>See how tables and columns feed each other, and explore guessed relationships in a star-layout diagram.</p></div>
+        <div class="card"><h3>Private by design</h3><p>Runs on 127.0.0.1 with a model on your own computer, such as LM Studio or Ollama. Your data and chats stay on your machine.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>First launch</h2>
+      <p class="lead">The installers are not code-signed yet, so your system asks you to confirm the first time.</p>
+      <table class="first">
+        <tr><th>System</th><th>What you see</th><th>What to do</th></tr>
+        <tr><td>Windows</td><td>“Windows protected your PC”</td><td>Click <b>More info</b>, then <b>Run anyway</b>.</td></tr>
+        <tr><td>macOS</td><td>“Cannot verify the developer”</td><td>Right-click the app, choose <b>Open</b>. Apple Silicon: <code>Lakeside-*-arm64.dmg</code>, Intel: <code>Lakeside-*-x64.dmg</code>.</td></tr>
+        <tr><td>Linux</td><td>AppImage does not start</td><td>Run <code>chmod +x Lakeside-*.AppImage</code>. The file-open dialog needs <code>python3-tk</code>.</td></tr>
+      </table>
+      <p class="note">Windows is tested. The macOS and Linux builds come from the same pipeline but are new; please report problems on GitHub.</p>
+    </section>
+
+    <section class="section">
+      <h2>More</h2>
+      <div class="links">
+        <a href="https://github.com/hnawaz007/Lakeside" target="_blank" rel="noopener">{} Source on GitHub</a>
+        <a href="https://github.com/hnawaz007/Lakeside/blob/main/docs/reference.md" target="_blank" rel="noopener">📄 Full reference</a>
+        <a href="https://github.com/hnawaz007/Lakeside/issues" target="_blank" rel="noopener">🐞 Report an issue</a>
+        <a href="https://www.youtube.com/channel/UC8aox1k3cd00tTKuBNt4tMw" target="_blank" rel="noopener">▶ YouTube channel</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2019 <a href="https://hnawaz007.github.io/">BI Insights Inc.</a> All rights reserved.</p>
+  </footer>
+
+  <script>
+  (function () {
+    // highlight the visitor's system
+    var ua = navigator.userAgent || '', p = navigator.platform || '';
+    var mine = /Win/i.test(p) || /Windows/i.test(ua) ? 'win' : /Mac/i.test(p) && !/iPhone|iPad/i.test(ua) ? 'mac' : /Linux|X11/i.test(p + ua) && !/Android/i.test(ua) ? 'linux' : '';
+    if (mine) document.getElementById('os-' + mine).classList.add('mine');
+
+    // fill in links, sizes and the version from the newest GitHub release (the static links above are the fallback)
+    var mb = function (b) { return Math.round(b / 1e6) + ' MB'; };
+    fetch('https://api.github.com/repos/hnawaz007/Lakeside/releases/latest').then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+      if (!rel || !rel.assets) return;
+      var v = (rel.tag_name || '').replace(/^v/, ''), find = function (re) { return rel.assets.find(function (a) { return re.test(a.name); }); };
+      var set = function (id, a, meta, label) {
+        if (!a) return;
+        document.getElementById(id).href = a.browser_download_url;
+        if (meta) document.getElementById(meta).textContent = label.replace('{s}', mb(a.size)).replace('{v}', 'v' + v);
+      };
+      set('win-btn', find(/\.exe$/), 'win-meta', '{s} · {v}');
+      set('mac-arm-btn', find(/arm64\.dmg$/), 'mac-meta', '.dmg · {v}');
+      set('mac-x64-btn', find(/x64\.dmg$/));
+      set('linux-btn', find(/\.AppImage$/), 'linux-meta', '{s} · {v}');
+      document.getElementById('latest').textContent = 'Latest release · v' + v;
+    }).catch(function () {});
+  })();
+  </script>
+</body>
+</html>
