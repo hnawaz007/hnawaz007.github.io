@@ -186,7 +186,7 @@
         <tr><th>System</th><th>What you see</th><th>What to do</th></tr>
         <tr><td>Windows</td><td>“Windows protected your PC”</td><td>Click <b>More info</b>, then <b>Run anyway</b>.</td></tr>
         <tr><td>macOS</td><td>“Cannot verify the developer”</td><td>Right-click the app, choose <b>Open</b>. Apple Silicon: <code>Lakeside-*-arm64.dmg</code>, Intel: <code>Lakeside-*-x64.dmg</code>.</td></tr>
-        <tr><td>Linux</td><td>AppImage does not start</td><td>Run <code>chmod +x Lakeside-*.AppImage</code>. The file-open dialog needs <code>python3-tk</code>.</td></tr>
+        <tr><td>Linux</td><td>AppImage does not start</td><td>Run <code>chmod +x Lakeside-*.AppImage</code> and install <code>libfuse2t64</code> (Ubuntu 24.04+, <code>libfuse2</code> on older). If Browse does not open, install <code>python3-tk</code>.</td></tr>
       </table>
       <p class="note">Windows is tested. The macOS and Linux builds come from the same pipeline but are new; please report problems on GitHub.</p>
     </section>
